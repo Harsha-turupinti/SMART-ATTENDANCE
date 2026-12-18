@@ -1,0 +1,231 @@
+{
+  "system": {
+    "platform": "Windows-11-10.0.26200-SP0",
+    "cpu_count_logical": 12,
+    "cpu_count_physical": 10,
+    "ram_gb": 15.692127227783203
+  },
+  "models": {
+    "yolo": {
+      "model": "yolov8n.pt",
+      "backend": "PyTorch CPU",
+      "device": "auto",
+      "input_size": 640,
+      "avg_ms": 125.58890667084295,
+      "p50_ms": 126.69440000900067,
+      "p95_ms": 135.05380001151934,
+      "p99_ms": 148.63789998344146,
+      "max_ms": 148.63789998344146,
+      "equivalent_fps": 7.962486707690741
+    },
+    "scrfd_full": {
+      "model": "SCRFD buffalo_sc det_500m.onnx",
+      "backend": "ONNXRuntime CPU",
+      "device": "auto",
+      "input_size": [
+        640,
+        640
+      ],
+      "avg_ms": 39.80338333058171,
+      "p50_ms": 40.301800007000566,
+      "p95_ms": 44.781999982660636,
+      "max_ms": 46.00390000268817,
+      "equivalent_fps": 25.123492435168963
+    },
+    "scrfd_roi": {
+      "model": "SCRFD buffalo_sc det_500m.onnx (ROI crop)",
+      "backend": "ONNXRuntime CPU",
+      "device": "auto",
+      "input_size": [
+        640,
+        640
+      ],
+      "avg_ms": 39.00205000051452,
+      "p50_ms": 37.9512999788858,
+      "p95_ms": 47.303800005465746,
+      "max_ms": 81.26470001298003,
+      "equivalent_fps": 25.639677914027796
+    },
+    "minifasnet": {
+      "model": "minifasnet_v2.onnx",
+      "backend": "ONNXRuntime CPU",
+      "device": "cpu",
+      "input_size": [
+        80,
+        80
+      ],
+      "avg_ms": 4.80295000015758,
+      "p50_ms": 4.411100002471358,
+      "p95_ms": 6.988399982219562,
+      "max_ms": 8.116000011796132,
+      "equivalent_fps": 208.20537377386628
+    },
+    "arcface": {
+      "model": "buffalo_sc w600k_mbf.onnx",
+      "backend": "ONNXRuntime CPU",
+      "device": "cpu",
+      "input_size": [
+        112,
+        112
+      ],
+      "avg_ms": 16.0673733286482,
+      "p50_ms": 16.226200008532032,
+      "p95_ms": 19.757699978072196,
+      "max_ms": 19.78530001360923,
+      "equivalent_fps": 62.23792648279327
+    }
+  },
+  "test_a": {
+    "wall_s": 3.0018707999843173,
+    "capture_fps": 9.327516693971733,
+    "display_fps": 101.27018124883595,
+    "frames_captured": 28,
+    "frames_displayed": 304,
+    "frames_dropped": 1,
+    "avg_frame_age_ms": 53.70088157894737,
+    "p95_frame_age_ms": 102.221,
+    "max_frame_age_ms": 202.803,
+    "avg_cpu_percent": 75.93848684210526
+  },
+  "test_b": {
+    "wall_s": 5.047813999990467,
+    "capture_fps": 11.490122258884645,
+    "display_fps": 0.5943166685629989,
+    "frames_captured": 58,
+    "frames_displayed": 3,
+    "frames_dropped": 54,
+    "avg_frame_age_ms": 1727.9573333333333,
+    "p95_frame_age_ms": 2124.509,
+    "max_frame_age_ms": 2124.509,
+    "avg_cycle_latency_ms": 1682.3824333259836,
+    "p95_cycle_latency_ms": 2087.850299983984,
+    "p99_cycle_latency_ms": 2087.850299983984,
+    "max_cycle_latency_ms": 2087.850299983984,
+    "stage_averages_ms": {
+      "read_frame": 0.027666663906226557,
+      "detection": 586.5003000071738,
+      "tracking": 1.0069000030246873,
+      "face_detection": 149.58193333586678,
+      "face_quality": 5.3967999895879375,
+      "pad": 63.896466667453446,
+      "temporal": 0.7474000061241289,
+      "recognition": 8.122799985964472,
+      "pipeline_process": 841.5684666639814,
+      "adapter": 0.44873332565960783,
+      "renderer": 25.044533336767927
+    },
+    "stage_p95_ms": {
+      "read_frame": 0.03679998917505145,
+      "detection": 625.2730000123847,
+      "tracking": 1.2391000054776669,
+      "face_detection": 243.8964000029955,
+      "face_quality": 8.377799997106194,
+      "pad": 191.49820000166073,
+      "temporal": 0.9463000169489533,
+      "recognition": 24.15449998807162,
+      "pipeline_process": 1078.017899999395,
+      "adapter": 0.7903999940026551,
+      "renderer": 37.257199990563095
+    },
+    "avg_cpu_percent": 642.3666666666667
+  },
+  "multi_person": [
+    {
+      "people": 0,
+      "display_fps": 1.3601186254558153,
+      "frame_age_ms": 735.2299875055905,
+      "ai_latency_ms": 735.2299875055905,
+      "p95_latency_ms": 836.4285999850836,
+      "cpu_percent": 820.5125,
+      "ram_mb": 597.326171875
+    },
+    {
+      "people": 1,
+      "display_fps": 1.1839305870946428,
+      "frame_age_ms": 844.6441125015554,
+      "ai_latency_ms": 844.6441125015554,
+      "p95_latency_ms": 959.4942000112496,
+      "cpu_percent": 944.025,
+      "ram_mb": 602.4765625
+    },
+    {
+      "people": 2,
+      "display_fps": 1.1385015287629936,
+      "frame_age_ms": 878.3475250020274,
+      "ai_latency_ms": 878.3475250020274,
+      "p95_latency_ms": 961.2127000000328,
+      "cpu_percent": 962.55,
+      "ram_mb": 601.27783203125
+    },
+    {
+      "people": 5,
+      "display_fps": 1.0333630429559335,
+      "frame_age_ms": 967.7141124957416,
+      "ai_latency_ms": 967.7141124957416,
+      "p95_latency_ms": 1304.1177999984939,
+      "cpu_percent": 982.425,
+      "ram_mb": 600.01904296875
+    },
+    {
+      "people": 10,
+      "display_fps": 0.824190604129682,
+      "frame_age_ms": 1213.3115750038996,
+      "ai_latency_ms": 1213.3115750038996,
+      "p95_latency_ms": 1489.2071000067517,
+      "cpu_percent": 966.675,
+      "ram_mb": 600.25830078125
+    },
+    {
+      "people": 15,
+      "display_fps": 0.7054166990790846,
+      "frame_age_ms": 1417.6018250000197,
+      "ai_latency_ms": 1417.6018250000197,
+      "p95_latency_ms": 1814.825799985556,
+      "cpu_percent": 974.7875,
+      "ram_mb": 600.748046875
+    }
+  ],
+  "stage_disable": [
+    {
+      "stage": "A. Detection only",
+      "avg_ms": 134.63044999419557,
+      "p95_ms": 154.239299998153,
+      "equivalent_fps": 7.427740158657375
+    },
+    {
+      "stage": "B. Detection + tracking",
+      "avg_ms": 124.22469166388812,
+      "p95_ms": 143.97340000141412,
+      "equivalent_fps": 8.049929419069736
+    },
+    {
+      "stage": "C. + face detection",
+      "avg_ms": 705.9141666613868,
+      "p95_ms": 879.5917000097688,
+      "equivalent_fps": 1.4166028211751136
+    },
+    {
+      "stage": "D. + quality",
+      "avg_ms": 369.27775833707227,
+      "p95_ms": 584.2511000228114,
+      "equivalent_fps": 2.7079887088331276
+    },
+    {
+      "stage": "E. + PAD",
+      "avg_ms": 366.16751666588243,
+      "p95_ms": 481.8530000047758,
+      "equivalent_fps": 2.730990474265558
+    },
+    {
+      "stage": "F. + recognition",
+      "avg_ms": 510.2013083305792,
+      "p95_ms": 817.163800005801,
+      "equivalent_fps": 1.9600106539751585
+    }
+  ],
+  "logging_impact": {
+    "debug_logging_ms": 0.08851699967635795,
+    "warn_logging_ms": 0.01867599959950894,
+    "overhead_ms": 0.06984100007684901
+  }
+}

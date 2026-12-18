@@ -1,0 +1,213 @@
+# =============================================================================
+# Smart Attendance System — Default Configuration
+# =============================================================================
+# Base configuration with sensible defaults for all subsystems.
+# Override with environment-specific files (e.g., development.yaml).
+
+system:
+  name: "smart-attendance"
+  version: "0.1.0"
+  log_level: "INFO"
+  log_format: "text"
+
+camera:
+  provider: "webcam"
+  device_id: 0
+  source: ""
+  resolution: [1280, 720]
+  fps: 30
+  reconnect_attempts: 5
+  reconnect_delay_seconds: 2.0
+
+detection:
+  provider: "yolo"
+  model: "yolov8n.pt"
+  confidence_threshold: 0.5
+  iou_threshold: 0.45
+  classes: [0]
+  device: "auto"
+  half_precision: false
+  input_size: 640
+  max_detections: 100
+  warmup_frames: 2
+
+tracking:
+  provider: "bytetrack"
+  high_thresh: 0.5
+  low_thresh: 0.1
+  new_track_thresh: 0.6
+  iou_threshold: 0.3
+  second_iou_threshold: 0.5
+  min_hits: 3
+  max_lost_frames: 30
+  max_tracks: 200
+  history_size: 30
+  gmc_enabled: false
+  reid_enabled: false
+
+face:
+  detector:
+    provider: "scrfd"
+    model: "buffalo_sc"
+    confidence_threshold: 0.5
+    nms_threshold: 0.4
+    input_size: [640, 640]
+    device: "auto"
+    roi_padding_x: 0.15
+    roi_padding_y_top: 0.05
+    roi_padding_y_bottom: 0.65
+    full_frame_fallback: false
+    schedule_interval_frames: 5
+  quality:
+    min_score: 0.35
+    min_face_size: 32
+    max_pitch: 40.0
+    max_yaw: 45.0
+    max_roll: 40.0
+    min_sharpness: 20.0
+    min_luminance: 25.0
+    max_luminance: 235.0
+    max_occlusion: 0.55
+    temporal_smoothing: true
+    smoothing_alpha: 0.5
+
+liveness:
+  provider: "custom_multi_signal"
+  passive:
+    enabled: true
+    model: "minifasnet_v2"
+    model_path: "models/anti_spoof"
+    threshold: 0.70
+    spoof_threshold: 0.35
+    input_size: [80, 80]
+    crop_scale: 2.7
+    device: "cpu"
+  temporal:
+    enabled: true
+    window_duration_seconds: 10.0
+    min_observations: 4
+    max_observations: 90
+    sampling_interval_ms: 100.0
+    live_score_threshold: 0.65
+    spoof_score_threshold: 0.40
+    consecutive_live_required: 2
+    consecutive_spoof_required: 2
+    live_hysteresis_decay_seconds: 3.0
+    static_spoof_timeout_seconds: 2.5
+    weight_bbox_motion: 0.20
+    weight_pose_dynamics: 0.25
+    weight_pad_consistency: 0.40
+    weight_track_stability: 0.15
+    min_pad_consistent_frames: 3
+    spoof_pad_fraction_threshold: 0.40
+    live_pad_fraction_threshold: 0.60
+    result_ttl_seconds: 10.0
+    camera_motion_compensation: true
+    global_motion_threshold_px: 8.0
+    diagnostic_logging: false
+  motion:
+    enabled: true
+    min_motion_score: 0.1
+  texture:
+    enabled: true
+    lbp_radius: 1
+    lbp_points: 8
+    fft_threshold: 0.15
+    min_score: 0.5
+  active_challenge:
+    enabled: false
+  aggregation:
+    strategy: "weighted"
+    min_confidence: 0.6
+    require_temporal: true
+
+recognition:
+  provider: "arcface"
+  model: "buffalo_sc"
+  model_path: null
+  gallery_path: "data/identities.json"
+  similarity_threshold: 0.45
+  margin_threshold: 0.10
+  min_quality_for_recognition: 0.50
+  max_candidates: 5
+  temporal_confirmation_count: 3
+  batch_size: 8
+  require_liveness: true
+
+evidence:
+  provider: "two_stage"
+  require_identity: true
+  require_passive_pad: true
+  require_temporal_liveness: true
+  require_quality: true
+  require_liveness: true
+  reject_on_passive_spoof: true
+  reject_on_temporal_spoof: true
+  reject_on_identity_ambiguity: true
+  reject_on_missing_critical_evidence: true
+  min_observations: 3
+  min_identity_observations: 3
+  min_liveness_observations: 3
+  confidence_threshold: 0.70
+  identity_consistency_threshold: 0.75
+  min_quality_score: 0.45
+  temporal_window_seconds: 10.0
+  stale_evidence_ttl_seconds: 5.0
+  min_observation_interval_seconds: 0.10
+  max_observations_per_track: 60
+  identity_hysteresis_seconds: 3.0
+  allow_reidentification_after_seconds: 5.0
+  contradiction_threshold: 3
+  policy_version: "1.0.0"
+  fusion_version: "1.0.0"
+
+attendance:
+  provider: "production"
+  mode: "quick"
+  quick:
+    observation_seconds: 15
+    observation_window_seconds: 15.0
+    min_evidence_score: 0.70
+    min_valid_observations: 3
+    min_evidence_duration_seconds: 1.0
+    auto_finalize: true
+  continuous:
+    check_interval_seconds: 30
+    late_arrival_enabled: true
+    departure_detection_enabled: true
+    re_verification_interval_seconds: 300
+    temporary_unobserved_grace_seconds: 30.0
+    departure_timeout_seconds: 120.0
+  verification:
+    min_valid_observations: 3
+    min_evidence_duration_seconds: 1.0
+    min_identity_consistency: 0.75
+    min_evidence_score: 0.70
+    max_evidence_age_seconds: 5.0
+  security:
+    require_bona_fide: true
+    require_temporal_live: true
+    reject_on_spoof: true
+    reject_on_ambiguity: true
+    fail_closed: true
+
+monitoring:
+  metrics_enabled: true
+  metrics_interval_seconds: 5.0
+  performance_logging: true
+
+visualization:
+  enabled: true
+  show_tracks: true
+  show_faces: true
+  show_liveness: true
+  show_identity: true
+  show_fps: true
+  show_metrics: true
+  show_pad_status: true
+  show_pad_scores: true
+  show_face_quality: true
+  pad_info_level: "detailed"
+  pad_ttl_seconds: 8.0
+  pad_position: "beside"
+  highlight_spoof_box: true

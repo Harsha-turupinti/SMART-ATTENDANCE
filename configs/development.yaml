@@ -1,0 +1,33 @@
+# =============================================================================
+# Smart Attendance System — Development Configuration
+# =============================================================================
+# Overlay on default.yaml for local development.
+# Only overrides what differs from defaults.
+
+system:
+  log_level: "DEBUG"
+  log_format: "text"
+
+camera:
+  device_id: 0
+  resolution: [640, 480]
+  fps: 30
+
+detection:
+  confidence_threshold: 0.4
+  device: "cpu"
+
+monitoring:
+  metrics_interval_seconds: 2.0
+  performance_logging: true
+
+visualization:
+  enabled: true
+  show_metrics: true
+
+liveness:
+  temporal:
+    diagnostic_logging: true
+    window_duration_seconds: 5.0
+    min_observations: 5
+    consecutive_live_required: 2
